@@ -13,6 +13,12 @@
 /* Default button */
 #vzflty-button-container .vzflty-button {
   position: fixed;
+  box-sizing: border-box;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
   min-width: 140px;
   padding: 14px 18px;
   border-radius: 999px;

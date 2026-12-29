@@ -13,6 +13,7 @@
 	const isLeadCapture = buttonMode === 'lead_capture';
 	const isIframeModal = !isWhatsApp && !isLeadCapture && settings.actionType === 'iframe_modal';
 	const shouldRenderModal = isLeadCapture || isIframeModal;
+	const isDirectLink = !isWhatsApp && !isLeadCapture && !isIframeModal && !!settings.linkUrl;
 
 	// Labels
 	const whatsappLabel = i18n.whatsappLabel || 'WhatsApp';
@@ -85,11 +86,20 @@
 				</a>
 			`;
 		} else {
+			// A real link lets analytics tools (cross-domain linking, UTM decoration) see and update the URL.
+			const tag = isDirectLink ? 'a' : 'button';
 			container.innerHTML = `
-				<button class="vzflty-button ${positionClass}" ${triggerAttributes} type="button">
+				<${tag} class="vzflty-button ${positionClass}" ${triggerAttributes}${isDirectLink ? '' : ' type="button"'}>
 					${buttonLabel}
-				</button>
+				</${tag}>
 			`;
+
+			if (isDirectLink) {
+				const link = container.querySelector('.vzflty-button');
+				link.href = settings.linkUrl;
+				link.target = settings.linkTarget || '_blank';
+				link.rel = 'noopener';
+			}
 		}
 
 		if (shouldRenderModal) {
@@ -275,7 +285,8 @@
 	// ---------------------------------------------------------
 	// Main Click Handler
 	// ---------------------------------------------------------
-	if (button) {
+	// Direct links are left to the browser.
+	if (button && !isDirectLink) {
 		button.addEventListener('click', function (event) {
 			event.preventDefault(); // Prevent default link behavior initially
 
@@ -283,12 +294,8 @@
 				renderLeadForm();
 			} else if (isWhatsApp) {
 				openWhatsApp();
-			} else {
-				if (settings.actionType === 'iframe_modal') {
-					openIframeModal();
-				} else {
-					openLink();
-				}
+			} else if (isIframeModal) {
+				openIframeModal();
 			}
 		});
 	}

@@ -4,7 +4,7 @@ Tags: booking, appointments, whatsapp, chat, modal
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,14 @@ No. That depends on eligibility and provider setup. Floaty provides the on-site 
 
 == Changelog ==
 
+= 1.1.0 =
+* Fixed lost attribution in Custom mode: "Open link" is now a real link, so Google Analytics cross-domain tracking and UTM tools can carry the visitor and source to the booking site.
+* Custom CSS that targets `button.vzflty-button` should target `.vzflty-button` instead.
+* Removed rotating WhatsApp numbers. Chats now go to the single WhatsApp phone number in the settings.
+* Removed the GTM tab and all dataLayer events (button click, form view, form submit and form success).
+* Removed UTM capture. New leads and webhooks no longer include UTM data or the source URL.
+* Removed the Zoho integration. Saving the settings deletes the old Zoho and GTM options.
+
 = 1.0.1 =
 * Prevented frontend assets from loading in XML, feed, preview, embed, and Elementor builder contexts to reduce theme and response-type conflicts.
 * Improved frontend page targeting checks to avoid relying on fragile global post state.
@@ -81,6 +89,9 @@ No. That depends on eligibility and provider setup. Floaty provides the on-site 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Lets analytics tools follow visitors from the button to your booking site. Removes rotating WhatsApp numbers, dataLayer events, UTM capture and Zoho. If you rotate numbers, set a single WhatsApp phone first.
 
 = 1.0.1 =
 Recommended maintenance release for sites using Elementor or pages that generate XML-style responses.
