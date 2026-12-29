@@ -73,6 +73,14 @@ No build step. PHP + assets are ready to run.
 
 ## Changelog
 
+### 1.1.0
+- Fixed lost attribution in Custom mode: "Open link" is now a real link, so Google Analytics cross-domain tracking and UTM tools can carry the visitor and source to the booking site.
+- Custom CSS that targets `button.vzflty-button` should target `.vzflty-button` instead.
+- Removed rotating WhatsApp numbers. Chats now go to the single WhatsApp phone number in the settings.
+- Removed the GTM tab and all dataLayer events (button click, form view, form submit and form success).
+- Removed UTM capture. New leads and webhooks no longer include UTM data or the source URL.
+- Removed the Zoho integration. Saving the settings deletes the old Zoho and GTM options.
+
 ### 1.0.1
 - Prevented frontend assets from loading in feed, XML-style, preview, embed, and Elementor builder contexts.
 - Hardened frontend targeting and plugin bootstrapping for lead capture and integrations.
